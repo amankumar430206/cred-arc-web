@@ -1,9 +1,29 @@
+'use client'
+import { useEffect } from 'react'
+import { useRouter, usePathname } from 'next/navigation'
+import { useAuthStore } from '@/store/auth'
 import { Sidebar } from '@/components/admin/Sidebar'
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const router = useRouter()
+  const pathname = usePathname()
+  const { token, user, logout } = useAuthStore()
+
+  useEffect(() => {
+    if (!token && pathname !== '/admin/login') {
+      router.replace('/admin/login')
+    }
+  }, [token, pathname, router])
+
+  // Render login page without sidebar
+  if (!token) return <>{children}</>
+
   return (
     <div className="flex h-screen overflow-hidden bg-surface-raised">
-      <Sidebar user={{ email: 'admin@credarc.in', role: 'super_admin' }} />
+      <Sidebar
+        user={user ?? undefined}
+        onLogout={() => { logout(); router.replace('/admin/login') }}
+      />
       <main className="flex-1 overflow-y-auto p-8">
         {children}
       </main>
