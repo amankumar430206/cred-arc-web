@@ -5,16 +5,7 @@ import { PageHeader } from '@/components/ui/organisms/PageHeader'
 import { FilterBar } from '@/components/ui/organisms/FilterBar'
 import { DataTable, type Column } from '@/components/ui/organisms/DataTable'
 import { StatusBadge } from '@/components/ui/molecules/StatusBadge'
-
-interface Lead {
-  id: string
-  name: string | null
-  mobile_masked: string
-  status: string
-  ref_source: string
-  utm_source: string | null
-  created_at: string
-}
+import { useAdminLeads, type Lead } from '@/hooks/useAdminLeads'
 
 const COLUMNS: Column<Lead>[] = [
   { key: 'name',          header: 'Name',    render: r => r.name ?? '—' },
@@ -35,9 +26,7 @@ export default function LeadsPage() {
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('')
 
-  // TODO: replace with real TanStack Query fetch
-  const data: Lead[] = []
-  const loading = false
+  const { data, isLoading } = useAdminLeads({ search: search || undefined, status: status || undefined })
 
   return (
     <div>
@@ -66,8 +55,8 @@ export default function LeadsPage() {
       <div className="mt-4">
         <DataTable
           columns={COLUMNS}
-          data={data}
-          loading={loading}
+          data={data?.data ?? []}
+          loading={isLoading}
           getRowId={r => r.id}
           onRowClick={r => router.push(`/admin/leads/${r.id}`)}
           emptyTitle="No leads yet"
