@@ -43,13 +43,19 @@ export default function OnboardingPage() {
       if (!res.ok) throw new Error(data?.error ?? 'Failed to create lead')
 
       // Send OTP
-      await fetch('/api/auth/otp/send', {
+      const otpRes = await fetch('/api/auth/otp/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ lead_id: data.id, mobile }),
       })
+      const otpJson = await otpRes.json()
 
-      router.push(`/onboarding/verify?lead_id=${data.id}&mobile=${encodeURIComponent(mobile)}`)
+      const url = new URL('/onboarding/verify', window.location.origin)
+      url.searchParams.set('lead_id', data.id)
+      url.searchParams.set('mobile', mobile)
+      if (otpJson?.data?.dev_otp) url.searchParams.set('dev_otp', otpJson.data.dev_otp)
+
+      router.push(url.pathname + url.search)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong')
     } finally {

@@ -1,5 +1,5 @@
 'use client'
-import { useState, useRef, Suspense } from 'react'
+import { useState, useRef, useEffect, useCallback, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/atoms/Button'
 
@@ -8,6 +8,7 @@ function VerifyForm() {
   const params = useSearchParams()
   const leadId = params.get('lead_id') ?? ''
   const mobile = params.get('mobile') ?? ''
+  const devOtp = params.get('dev_otp') ?? ''
 
   const [otp, setOtp] = useState(['', '', '', '', '', ''])
   const [error, setError] = useState('')
@@ -26,11 +27,8 @@ function VerifyForm() {
     if (e.key === 'Backspace' && !otp[i] && i > 0) inputs.current[i - 1]?.focus()
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    const code = otp.join('')
+  const submit = useCallback(async (code: string) => {
     if (code.length < 6) { setError('Enter the 6-digit OTP'); return }
-
     setLoading(true)
     setError('')
     try {
@@ -50,7 +48,20 @@ function VerifyForm() {
     } finally {
       setLoading(false)
     }
+  }, [leadId, mobile, router])
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    submit(otp.join(''))
   }
+
+  // Auto-fill + auto-submit in dev mode when dev_otp is present in URL
+  useEffect(() => {
+    if (!devOtp || devOtp.length !== 6) return
+    setOtp(devOtp.split(''))
+    const t = setTimeout(() => submit(devOtp), 700)
+    return () => clearTimeout(t)
+  }, [devOtp, submit])
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-surface-raised px-4">
@@ -59,6 +70,12 @@ function VerifyForm() {
         <p className="mt-1 text-sm text-muted-fg">
           Sent to <span className="font-medium text-foreground">{mobile}</span>
         </p>
+
+        {devOtp && (
+          <p className="mt-3 rounded-lg bg-warning px-3 py-2 text-xs font-medium text-warning-fg">
+            Dev mode — auto-filling OTP
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} className="mt-6">
           <div className="flex gap-2 justify-center">
