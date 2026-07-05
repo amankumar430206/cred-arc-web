@@ -13,10 +13,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (!token && pathname !== '/admin/login') {
       router.replace('/admin/login')
     }
+    if (token && pathname === '/admin/login') {
+      router.replace('/admin/dashboard')
+    }
   }, [token, pathname, router])
 
-  // Render login page without sidebar
-  if (!token) return <>{children}</>
+  // Never show sidebar on login page
+  if (!token || pathname === '/admin/login') return <>{children}</>
 
   return (
     <div className="flex h-screen overflow-hidden bg-surface-raised">
