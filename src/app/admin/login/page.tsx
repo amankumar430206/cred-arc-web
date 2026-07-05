@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
       const json = await res.json()
       if (!res.ok) throw new Error(json?.error ?? 'Login failed')
 
-      login(json.data.token, json.data.admin)
+      login(json.data.token, json.data.user)
       router.replace('/admin/dashboard')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed')
