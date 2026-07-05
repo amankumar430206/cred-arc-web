@@ -1,65 +1,79 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { ArrowRight, Shield, Zap, BarChart3 } from 'lucide-react'
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex min-h-screen flex-col bg-surface-raised">
+      {/* Nav */}
+      <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-4">
+        <div className="flex items-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+            <span className="text-sm font-bold text-white">CA</span>
+          </div>
+          <span className="font-semibold text-foreground">CredArc</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <Link
+          href="/admin/login"
+          className="rounded-md border border-border bg-surface px-4 py-1.5 text-sm font-medium text-foreground hover:bg-surface-raised transition-colors"
+        >
+          Admin →
+        </Link>
+      </header>
+
+      {/* Hero */}
+      <main className="flex flex-1 flex-col items-center justify-center px-6 py-20 text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary mb-6">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+          Embedded Lending Infrastructure
+        </div>
+
+        <h1 className="max-w-2xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          Lending intelligence for{' '}
+          <span className="btn-gradient bg-clip-text text-transparent">Indian NBFCs</span>
+        </h1>
+
+        <p className="mt-4 max-w-lg text-base text-muted-fg leading-relaxed">
+          White-label, API-first credit infrastructure. Connect your customers to loan offers
+          from top lenders — in minutes, not months.
+        </p>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link
+            href="/onboarding"
+            className="btn-gradient inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Apply for a Loan
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/admin/login"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-6 py-2.5 text-sm font-semibold text-foreground hover:bg-surface-raised transition-colors"
           >
-            Documentation
-          </a>
+            Admin Portal
+          </Link>
+        </div>
+
+        {/* Feature pills */}
+        <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-3 max-w-2xl w-full">
+          {[
+            { icon: Zap,      title: 'Instant OTP Verification',  desc: 'Mobile OTP flow — no passwords, no friction' },
+            { icon: Shield,   title: 'RBI-Compliant Security',     desc: 'AES-256 encryption, audit trails, consent capture' },
+            { icon: BarChart3, title: 'Real-Time Lead Tracking',   desc: 'Every step from click to disbursement, visible' },
+          ].map(({ icon: Icon, title, desc }) => (
+            <div key={title} className="rounded-xl border border-border bg-surface p-5 text-left card-shadow">
+              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
+                <Icon className="h-4 w-4 text-primary" />
+              </div>
+              <p className="text-sm font-semibold text-foreground">{title}</p>
+              <p className="mt-1 text-xs text-muted-fg leading-relaxed">{desc}</p>
+            </div>
+          ))}
         </div>
       </main>
+
+      <footer className="border-t border-border px-6 py-4 text-center text-xs text-muted-fg">
+        © {new Date().getFullYear()} CredArc · Lending intelligence infrastructure
+      </footer>
     </div>
-  );
+  )
 }
