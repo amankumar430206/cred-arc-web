@@ -3,6 +3,7 @@ import { useRouter } from 'next/navigation'
 import { Users, UserCheck, ArrowUpRight, CheckCircle, TrendingUp, ArrowRight } from 'lucide-react'
 import { useAdminDashboard } from '@/hooks/useAdminDashboard'
 import { useAdminLeads } from '@/hooks/useAdminLeads'
+import { useDevOtps } from '@/hooks/useDevOtps'
 import { StatusBadge } from '@/components/ui/molecules/StatusBadge'
 import { Spinner } from '@/components/ui/atoms/Spinner'
 
@@ -81,6 +82,9 @@ export default function DashboardPage() {
   const router = useRouter()
   const { data: statsData, isLoading: statsLoading } = useAdminDashboard()
   const { data: leadsData, isLoading: leadsLoading } = useAdminLeads({ limit: 7 })
+  const { data: otpData } = useDevOtps()
+  const devOtps = otpData?.data ?? []
+  const isDev = process.env.NODE_ENV !== 'production'
 
   const s = statsData?.data
   const total = s?.total ?? 0
@@ -273,6 +277,46 @@ export default function DashboardPage() {
         </div>
 
       </div>
+
+      {/* ── Dev OTP Panel ── only visible in development ── */}
+      {isDev && (
+        <div className="rounded-xl border-2 border-dashed border-warning-fg/30 bg-warning/40 overflow-hidden animate-fade-up" style={{ animationDelay: '340ms' }}>
+          <div className="flex items-center gap-2 px-5 py-3 border-b border-warning-fg/20">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-warning-fg text-white text-[10px] font-bold shrink-0">D</span>
+            <div>
+              <h2 className="text-sm font-semibold text-warning-fg">Dev OTP Viewer</h2>
+              <p className="text-[10px] text-warning-fg/70">Live — refreshes every 3s · hidden in production</p>
+            </div>
+          </div>
+
+          {devOtps.length === 0 ? (
+            <p className="px-5 py-4 text-xs text-warning-fg/60">No OTPs sent yet this session. Send an OTP from the onboarding page to see it here.</p>
+          ) : (
+            <div className="divide-y divide-warning-fg/10">
+              {devOtps.map((otp, i) => {
+                const expired = new Date(otp.expiresAt) < new Date()
+                return (
+                  <div key={i} className="flex items-center gap-4 px-5 py-3">
+                    <span className="font-mono text-xl font-bold tracking-widest text-warning-fg">
+                      {otp.code}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-medium text-warning-fg">{otp.mobile}</p>
+                      <p className="text-[10px] text-warning-fg/60">
+                        {new Date(otp.createdAt).toLocaleTimeString('en-IN')}
+                      </p>
+                    </div>
+                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${expired ? 'bg-danger/20 text-danger-fg' : 'bg-success/30 text-success-fg'}`}>
+                      {expired ? 'expired' : 'valid'}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
     </div>
   )
 }
