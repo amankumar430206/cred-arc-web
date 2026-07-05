@@ -24,7 +24,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         user={user ?? undefined}
         onLogout={() => { logout(); router.replace('/admin/login') }}
       />
-      <main className="flex-1 overflow-y-auto p-8">
+      <main className="flex-1 overflow-y-auto px-7 py-6">
         {children}
       </main>
     </div>
