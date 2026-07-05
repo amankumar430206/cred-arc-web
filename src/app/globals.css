@@ -48,13 +48,14 @@
   --color-muted:                 #f1f5f9;
   --color-muted-fg:              #64748b;
 
-  /* Nav (dark sidebar) */
-  --color-nav-bg:                #0f172a;
-  --color-nav-fg:                #94a3b8;
-  --color-nav-fg-active:         #f8fafc;
-  --color-nav-border:            #1e293b;
-  --color-nav-item-active:       #1e293b;
-  --color-nav-item-hover:        #1e293b;
+  /* Nav (light sidebar — RemitX style) */
+  --color-nav-bg:                #ffffff;
+  --color-nav-fg:                #64748b;
+  --color-nav-fg-active:         #0f172a;
+  --color-nav-border:            #e2e8f0;
+  --color-nav-item-active:       #eff6ff;
+  --color-nav-item-hover:        #f8fafc;
+  --color-nav-accent:            #2563eb;
 
   /* Shape */
   --radius:    0.375rem;

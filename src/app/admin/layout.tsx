@@ -22,7 +22,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!token || pathname === '/admin/login') return <>{children}</>
 
   return (
-    <div className="flex h-screen overflow-hidden bg-surface-raised">
+    <div className="flex h-screen overflow-hidden" style={{ background: '#f1f5f9' }}>
       <Sidebar
         user={user ?? undefined}
         onLogout={() => { logout(); router.replace('/admin/login') }}
