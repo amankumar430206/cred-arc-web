@@ -13,7 +13,7 @@ export default function HomePage() {
           <span className="font-semibold text-foreground">CredArc</span>
         </div>
         <Link
-          href="/admin/login"
+          href="/login"
           className="rounded-md border border-border bg-surface px-4 py-1.5 text-sm font-medium text-foreground hover:bg-surface-raised transition-colors"
         >
           Admin →
@@ -46,7 +46,7 @@ export default function HomePage() {
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/admin/login"
+            href="/login"
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-6 py-2.5 text-sm font-semibold text-foreground hover:bg-surface-raised transition-colors"
           >
             Admin Portal
