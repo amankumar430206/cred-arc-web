@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="flex h-screen overflow-hidden" style={{ background: '#f1f5f9' }}>
+    <div className="flex h-screen overflow-hidden bg-surface-raised">
       <Sidebar
         user={user ?? undefined}
         onLogout={() => { logout(); router.replace('/login') }}

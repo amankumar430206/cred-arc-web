@@ -21,7 +21,7 @@ export default function ClientsPage() {
     <div>
       <PageHeader
         title="Clients"
-        description="NBFCs and partners onboarded onto CredArc"
+        description="NBFCs and partners onboarded onto MYNTPE"
         actions={
           <Button size="sm">
             <Plus className="h-4 w-4" />

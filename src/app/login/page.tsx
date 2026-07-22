@@ -43,9 +43,9 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm rounded-2xl border border-border bg-surface p-8 card-shadow">
         <div className="mb-6 flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-            <span className="text-sm font-bold text-white">CA</span>
+            <span className="text-sm font-bold text-white">M</span>
           </div>
-          <span className="font-semibold text-foreground">CredArc Admin</span>
+          <span className="font-semibold text-foreground">MYNTPE Admin</span>
         </div>
 
         <h1 className="text-xl font-bold text-foreground">Sign in</h1>

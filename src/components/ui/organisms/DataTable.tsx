@@ -39,7 +39,7 @@ export function DataTable<T>({
   }
 
   return (
-    <div className={cn('w-full overflow-auto rounded-md border border-border', className)}>
+    <div className={cn('w-full overflow-auto rounded-xl border border-border bg-surface card-shadow', className)}>
       <table className="w-full text-sm">
         <thead className="bg-surface-raised border-b border-border">
           <tr>
