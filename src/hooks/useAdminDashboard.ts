@@ -2,13 +2,12 @@ import { useQuery } from '@tanstack/react-query'
 import { apiClient } from '@/lib/apiClient'
 
 interface DashboardStats {
-  total: number
-  captured: number
-  otp_sent: number
-  otp_verified: number
-  kft_redirected: number
-  completed: number
-  dropped: number
+  b2b_total: number
+  b2b_new: number
+  b2b_reviewing: number
+  b2b_approved: number
+  b2b_rejected: number
+  b2b_on_hold: number
 }
 
 export function useAdminDashboard() {
