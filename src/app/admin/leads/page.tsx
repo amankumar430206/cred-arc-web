@@ -1,11 +1,14 @@
 'use client'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { PageHeader } from '@/components/ui/organisms/PageHeader'
 import { FilterBar } from '@/components/ui/organisms/FilterBar'
 import { DataTable, type Column } from '@/components/ui/organisms/DataTable'
 import { StatusBadge } from '@/components/ui/molecules/StatusBadge'
 import { useAdminLeads, type Lead } from '@/hooks/useAdminLeads'
+
+const PAGE_SIZE = 20
 
 const COLUMNS: Column<Lead>[] = [
   { key: 'name',          header: 'Name',    render: r => r.name ?? '—' },
@@ -25,8 +28,24 @@ export default function LeadsPage() {
   const router = useRouter()
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('')
+  const [page, setPage] = useState(0)
 
-  const { data, isLoading } = useAdminLeads({ search: search || undefined, status: status || undefined })
+  const { data, isLoading } = useAdminLeads({
+    search: search || undefined,
+    status: status || undefined,
+    limit: PAGE_SIZE,
+    offset: page * PAGE_SIZE,
+  })
+
+  const total = data?.pagination?.total ?? 0
+  const totalPages = Math.ceil(total / PAGE_SIZE)
+  const from = total === 0 ? 0 : page * PAGE_SIZE + 1
+  const to = Math.min((page + 1) * PAGE_SIZE, total)
+
+  function handleFilterChange(fn: () => void) {
+    fn()
+    setPage(0)
+  }
 
   return (
     <div>
@@ -34,14 +53,14 @@ export default function LeadsPage() {
 
       <FilterBar
         search={search}
-        onSearchChange={setSearch}
-        searchPlaceholder="Search by name…"
+        onSearchChange={v => handleFilterChange(() => setSearch(v))}
+        searchPlaceholder="Search by name or mobile…"
         hasActiveFilters={!!status}
-        onReset={() => setStatus('')}
+        onReset={() => handleFilterChange(() => setStatus(''))}
         filters={
           <select
             value={status}
-            onChange={e => setStatus(e.target.value)}
+            onChange={e => handleFilterChange(() => setStatus(e.target.value))}
             className="h-9 rounded border border-border bg-surface px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
           >
             <option value="">All statuses</option>
@@ -63,6 +82,60 @@ export default function LeadsPage() {
           emptyDescription="Leads will appear here once customers visit the onboarding page."
         />
       </div>
+
+      {/* Pagination */}
+      {total > PAGE_SIZE && (
+        <div className="mt-4 flex items-center justify-between">
+          <p className="text-xs text-muted-fg">
+            {from}–{to} of {total.toLocaleString('en-IN')} leads
+          </p>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setPage(p => p - 1)}
+              disabled={page === 0}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted-fg hover:bg-surface-raised disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+
+            {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
+              // Show first, last, current ±1, with ellipsis
+              const p = totalPages <= 7 ? i : (() => {
+                if (i === 0) return 0
+                if (i === 6) return totalPages - 1
+                if (page <= 3) return i
+                if (page >= totalPages - 4) return totalPages - 7 + i
+                return page - 3 + i
+              })()
+              const isEllipsis = totalPages > 7 && ((i === 1 && p > 1) || (i === 5 && p < totalPages - 2))
+              if (isEllipsis) return (
+                <span key={i} className="flex h-8 w-8 items-center justify-center text-xs text-muted-fg">…</span>
+              )
+              return (
+                <button
+                  key={p}
+                  onClick={() => setPage(p)}
+                  className={`flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-medium transition-colors ${
+                    p === page
+                      ? 'border-primary bg-primary text-white'
+                      : 'border-border bg-surface text-foreground hover:bg-surface-raised'
+                  }`}
+                >
+                  {p + 1}
+                </button>
+              )
+            })}
+
+            <button
+              onClick={() => setPage(p => p + 1)}
+              disabled={page >= totalPages - 1}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted-fg hover:bg-surface-raised disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
